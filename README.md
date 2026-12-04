@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# AirVoice: Sign Language to Speech
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+AirVoice helps people who cannot speak communicate. It recognizes hand signs
+through the webcam, shows the text, and speaks it out loud.
 
-Currently, two official plugins are available:
+**Live demo:** https://airvoice-eta.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Indian Sign Language (ISL) and American Sign Language (ASL) support
+- Real-time hand tracking in the browser with Google MediaPipe
+- 5-second recognition window for each sign
+- Automatic text-to-speech for recognized signs
+- Quick Communication messages for everyday phrases
+- Login and logout
+- Step-by-step instructions for first-time users
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the Oxlint configuration
+React, TypeScript, Vite, MediaPipe Tasks Vision, Web Speech API
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## How to use
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+1. Log in and read the instructions page.
+2. Choose your sign language.
+3. Click Start Camera and allow camera access.
+4. Keep your whole hand and all five fingers visible.
+5. Click Recognize Sign and hold your sign steady for 5 seconds.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Run it locally
+
+Run `npm install`, then `npm run dev`.
+
+## Limitations
+
+- Recognizes a small set of static, one-hand signs (prototype).
+- Real sign languages also use movement and two hands, which is future work.
+- Accounts are stored in the browser (local storage), not on a server.
+
+## Future work
+
+- More signs, including two-hand signs and movement
+- Cloud login (for example Firebase)
+- Saved sign history
